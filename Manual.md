@@ -1,6 +1,6 @@
 ## Installation
 
-* download and unzip the installation package (https://github.com/zyclonite/nassh-relay/releases/download/v0.1-alpha/nassh-relay-0.1.zip)
+* download and unzip the installation package (https://github.com/zyclonite/nassh-relay/releases/download/v0.2-alpha/nassh-relay-0.2.zip)
 * edit the config.xml file to your needs
 * start the application with `java -jar nassh-relay.jar`
 
@@ -9,13 +9,34 @@
 ### webservice
 
 _hostname_ - bind ip for the webservice listener
+
 _webport_ - port to listen on
 
 ### application
 
 _relay-url_ - the public available endpoint of your relay service
+> make sure the /cookie and /proxy endpoints share the same domain if you are using authentication
+
 _max-sessions_ - maximum allowed ssh client connections
+
 _blacklist_ - list of networks or hosts that are not allowed for ssh clients (use cidr notation for networks)
+
+_authentication_ - switches google plus authentication on or off
+
+### access-list
+
+_user_ - requires fields <id> (google plus userid) and a list of networks or hosts like in the blacklist (a host or network granted access for a user will override a blacklist entry)
+
+### client\_secrets.json
+
+if you want to use authentication, you need to fill in your api project account details in the _client\_secrets.json_ file
+to get this details follow these steps
+* goto https://code.google.com/apis/console
+* create a project
+* enable _Google+ API_ under APIs
+* under _Credentials_ -> _Client ID for web application_ add your relay url to _Javascript Origins_
+* download the json file by clicking _Download JSON_
+* rename the json to _client\_secrets.json_ and move it in the root of your nassh-relay folder
 
 ## Nginx proxy config
 
