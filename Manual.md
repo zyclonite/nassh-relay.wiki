@@ -1,6 +1,7 @@
 ## Requirements
 
 * Java 1.7+ runtime
+* (optional) nginx webserver
 
 ## Installation
 
