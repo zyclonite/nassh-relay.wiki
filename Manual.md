@@ -1,3 +1,7 @@
+## Requirements
+
+* Java 1.7+ runtime
+
 ## Installation
 
 * download and unzip the installation package (https://github.com/zyclonite/nassh-relay/releases/download/v0.2-alpha/nassh-relay-0.2.zip)
