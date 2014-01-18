@@ -29,14 +29,14 @@ _user_ - requires fields <id> (google plus userid) and a list of networks or hos
 
 ### client\_secrets.json
 
-if you want to use authentication, you need to fill in your api project account details in the _client\_secrets.json_ file
+if you want to use authentication, you need to fill in your api project account details in the client_secrets.json file
 to get this details follow these steps
 * goto https://code.google.com/apis/console
 * create a project
 * enable _Google+ API_ under APIs
 * under _Credentials_ -> _Client ID for web application_ add your relay url to _Javascript Origins_
 * download the json file by clicking _Download JSON_
-* rename the json to _client\_secrets.json_ and move it in the root of your nassh-relay folder
+* rename the json to client_secrets.json and move it in the root of your nassh-relay folder
 
 ## Nginx proxy config
 
