@@ -74,5 +74,6 @@ if you run the application behind a webserver, you need to pass a _X-Real-IP_ he
                 proxy_http_version 1.1;
                 proxy_set_header Upgrade $http_upgrade;
                 proxy_set_header Connection "upgrade";
+                proxy_read_timeout 10m;
                 include proxy_params;
         }
