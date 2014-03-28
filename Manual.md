@@ -5,7 +5,7 @@
 
 ## Installation
 
-* download and unzip the installation package (https://github.com/zyclonite/nassh-relay/releases/download/v0.2-alpha/nassh-relay-0.2.zip)
+* download and unzip the installation package (https://github.com/zyclonite/nassh-relay/releases/download/v0.5-alpha/nassh-relay-0.5.zip)
 * edit the config.xml file to your needs
 * start the application with `java -jar nassh-relay.jar`
 
