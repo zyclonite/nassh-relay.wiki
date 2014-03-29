@@ -24,6 +24,10 @@ _relay-url_ - the public available endpoint of your relay service
 
 _max-sessions_ - maximum allowed ssh client connections
 
+_tcp-session-timeout_ - timeout for the tcp tunnel to the ssh endpoint in seconds
+
+_auth-session-timeout_ - timeout for the google authenticated session in seconds
+
 _blacklist_ - list of networks or hosts that are not allowed for ssh clients (use cidr notation for networks)
 
 _authentication_ - switches google plus authentication on or off
