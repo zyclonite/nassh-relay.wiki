@@ -57,31 +57,48 @@ if you run the application behind a webserver, you need to pass a _X-Real-IP_ he
 
 ### example configuration
 
+    server {
+        listen 80;
+        listen [::]:80;
+
+        server_name relay.wsn.at;
+
         location /cookie {
-                proxy_pass http://localhost:8080/cookie;
-                include proxy_params;
+                proxy_pass http://localhost:8022/cookie;
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_max_temp_file_size 0;
         }
 
         location /proxy {
-                proxy_pass http://localhost:8080/proxy;
-                include proxy_params;
+                proxy_pass http://localhost:8022/proxy;
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_max_temp_file_size 0;
         }
 
         location /read {
-                proxy_pass http://localhost:8080/read;
-                include proxy_params;
+                proxy_pass http://localhost:8022/read;
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_max_temp_file_size 0;
         }
 
         location /write {
-                proxy_pass http://localhost:8080/write;
-                include proxy_params;
+                proxy_pass http://localhost:8022/write;
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_max_temp_file_size 0;
         }
 
         location /connect {
-                proxy_pass http://localhost:8080/connect;
+                proxy_pass http://localhost:8022/connect;
                 proxy_http_version 1.1;
                 proxy_set_header Upgrade $http_upgrade;
                 proxy_set_header Connection "upgrade";
                 proxy_read_timeout 10m;
-                include proxy_params;
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_max_temp_file_size 0;
         }
+    }
