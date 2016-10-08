@@ -1,26 +1,29 @@
+## Pre-Requirements
+
+* install the _Secure Shell_ extension to your browser [chrome web store](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo)
+* source-links: [nassh-source](https://chromium.googlesource.com/apps/libapps/+show/master/nassh) [faq](https://chromium.googlesource.com/apps/libapps/+/master/nassh/doc/FAQ.md)
+
 ## Requirements
 
-* Java 1.7+ runtime
+* Java 1.8+ runtime
 * (optional) nginx webserver
 
 ## Installation
 
-* download and unzip the installation package (https://github.com/zyclonite/nassh-relay/releases/download/v0.5-alpha/nassh-relay-0.5.zip)
-* edit the config.xml file to your needs
-* start the application with `java -jar nassh-relay.jar`
+* download and unzip the installation package [relay-1.0.1.zip](https://github.com/zyclonite/nassh-relay/releases/download/v1.0.1/nassh-relay-1.0.1.zip)
+* edit the config.json file to your needs
+* start the application with `./run.sh`
+* or via docker with `docker run -d --name nassh-relay -p 8022:8022 -v /<path>/config.json:/opt/config.json zyclonite/nassh-relay`
 
 ## Configuration
 
 ### webservice
 
-_hostname_ - bind ip for the webservice listener
+_hostname_ - bind ip for the webservice listener (default: 0.0.0.0)
 
-_webport_ - port to listen on
+_port_ - port to listen on (default: 8022)
 
 ### application
-
-_relay-url_ - the public available endpoint of your relay service
-> make sure the /cookie and /proxy endpoints share the same domain if you are using authentication
 
 _max-sessions_ - maximum allowed ssh client connections
 
@@ -28,24 +31,25 @@ _tcp-session-timeout_ - timeout for the tcp tunnel to the ssh endpoint in second
 
 _auth-session-timeout_ - timeout for the google authenticated session in seconds
 
-_blacklist_ - list of networks or hosts that are not allowed for ssh clients (use cidr notation for networks)
+_authentication_ - switches google authentication on or off
 
-_authentication_ - switches google plus authentication on or off
+### blacklist
 
-### access-list
+_items_ - list of networks or hosts that are not allowed for ssh clients (use cidr notation for networks)
 
-_user_ - requires fields <id> (google plus userid) and a list of networks or hosts like in the blacklist (a host or network granted access for a user will override a blacklist entry)
+### accesslist
 
-### client\_secrets.json
+_items_ - requires fields <id> (google plus userid), <email> or <domain> and a list of networks or hosts similar to the blacklist (a host or network granted access for a user will override a blacklist entry)
 
-if you want to use authentication, you need to fill in your api project account details in the client_secrets.json file
+### google-sso
+
+if you want to use authentication, you need to fill in client-id and client-secret from your api project (google cloud),
 to get this details follow these steps
-* goto https://code.google.com/apis/console
+* goto [api console](https://console.developers.google.com/apis/)
 * create a project
-* enable _Google+ API_ under APIs
-* under _Credentials_ -> _Client ID for web application_ add your relay url to _Javascript Origins_
-* download the json file by clicking _Download JSON_
-* rename the json to client_secrets.json and move it in the root of your nassh-relay folder
+* create _Credentials_ -> _OAuth client ID_ and add your relay url to _Authorized JavaScript origins_
+* copy/paste _Client ID_ and _Client Secret_ to your config.json
+* do not forget to switch _authentication_ on
 
 ## Nginx proxy config
 
