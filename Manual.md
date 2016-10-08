@@ -2,7 +2,7 @@
 
 * install the _Secure Shell_ extension to your browser [chrome web store](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo)
 * source-links: [nassh-source](https://chromium.googlesource.com/apps/libapps/+show/master/nassh) [faq](https://chromium.googlesource.com/apps/libapps/+/master/nassh/doc/FAQ.md)
-* usage: add `--proxy-host=<your relay host/ip> [--proxy-port=8022] [--use-xhr]` to your _relay options_
+* usage: add `--proxy-host=<your relay host/ip> [--proxy-port=8022] [--use-ssl] [--use-xhr]` to your _relay options_
 
 ## Requirements
 
