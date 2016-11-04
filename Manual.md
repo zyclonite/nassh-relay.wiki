@@ -11,7 +11,7 @@
 
 ## Installation
 
-* download and unzip the installation package [relay-1.0.1.zip](https://github.com/zyclonite/nassh-relay/releases/download/v1.0.1/nassh-relay-1.0.1.zip)
+* download and unzip the installation package [relay-1.0.2.zip](https://github.com/zyclonite/nassh-relay/releases/download/v1.0.2/nassh-relay-1.0.2.zip)
 * edit the config.json file to your needs
 * start the application with `./run.sh`
 * or via docker with `docker run -d --name nassh-relay -p 8022:8022 -v /<path>/config.json:/opt/config.json zyclonite/nassh-relay`
@@ -66,40 +66,45 @@ if you run the application behind a webserver, you need to pass a _X-Real-IP_ he
 
         location /cookie {
                 proxy_pass http://localhost:8022/cookie;
-                proxy_set_header Host $http_host;
+                proxy_set_header Host $server_name:$server_port;
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_max_temp_file_size 0;
+                proxy_buffering off;
         }
 
         location /proxy {
                 proxy_pass http://localhost:8022/proxy;
-                proxy_set_header Host $http_host;
+                proxy_set_header Host $server_name:$server_port;
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_max_temp_file_size 0;
+                proxy_buffering off;
         }
 
         location /read {
                 proxy_pass http://localhost:8022/read;
-                proxy_set_header Host $http_host;
+                proxy_set_header Host $server_name:$server_port;
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_max_temp_file_size 0;
+                proxy_buffering off;
         }
 
         location /write {
                 proxy_pass http://localhost:8022/write;
-                proxy_set_header Host $http_host;
+                proxy_set_header Host $server_name:$server_port;
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_max_temp_file_size 0;
+                proxy_buffering off;
         }
 
         location /connect {
                 proxy_pass http://localhost:8022/connect;
                 proxy_http_version 1.1;
-                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Upgrade $server_name:$server_port;
                 proxy_set_header Connection "upgrade";
                 proxy_read_timeout 10m;
                 proxy_set_header Host $http_host;
                 proxy_set_header X-Real-IP $remote_addr;
                 proxy_max_temp_file_size 0;
+                proxy_buffering off;
         }
     }
