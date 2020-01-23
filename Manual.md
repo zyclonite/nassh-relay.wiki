@@ -7,12 +7,12 @@
 
 ## Requirements
 
-* Java 1.8+ runtime
-* (optional) nginx webserver
+* Java 11+ runtime
+* (optional) reverse proxy (nginx, caddy, traefik)
 
 ## Installation
 
-* download and unzip the installation package [relay-1.0.6.zip](https://github.com/zyclonite/nassh-relay/releases/download/v1.0.6/nassh-relay-1.0.6.zip)
+* download and unzip the installation package [relay-1.1.0.zip](https://github.com/zyclonite/nassh-relay/releases/download/1.1.0/nassh-relay-1.1.0.zip)
 * edit the config.json file to your needs
 * start the application with `./run.sh`
 * or via docker with `docker run -d --name nassh-relay -p 8022:8022 -v /<path>/config.json:/opt/config.json zyclonite/nassh-relay`
@@ -21,9 +21,17 @@
 
 ### webservice
 
-_hostname_ - bind ip for the webservice listener (default: 0.0.0.0)
+_host_ - bind ip for the webservice listener (default: 0.0.0.0)
+
+_hostname_ - deprecated alias of _host_
 
 _port_ - port to listen on (default: 8022)
+
+_ssl_ - enable ssl (default: false)
+
+_pemKeyCertOptions.keyPath_ - private key (RSA or EC - PKCS12 encoded)
+
+_pemKeyCertOptions.cerPath_ - certificate (X509 endoded)
 
 ### application
 
@@ -33,7 +41,9 @@ _tcp-session-timeout_ - timeout for the tcp tunnel to the ssh endpoint in second
 
 _auth-session-timeout_ - timeout for the google authenticated session in seconds
 
-_authentication_ - switches google authentication on or off
+_authentication_ - switches google authentication on or off (_ssl_ recommended)
+
+_secure-cookie_ - secure cookies when authentication is turned on (default: true, turn it off if _ssl_ is `false`)
 
 ### blacklist
 
