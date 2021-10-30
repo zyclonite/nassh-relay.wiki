@@ -12,7 +12,7 @@
 
 ## Installation
 
-* download and unzip the installation package [relay-1.1.0.zip](https://github.com/zyclonite/nassh-relay/releases/download/1.1.0/nassh-relay-1.1.0.zip)
+* download and unzip the installation package [relay-1.1.11.zip](https://github.com/zyclonite/nassh-relay/releases/download/1.1.11/nassh-relay-1.1.11.zip)
 * edit the config.json file to your needs
 * start the application with `./run.sh`
 * or via docker with `docker run -d --name nassh-relay -p 8022:8022 -v /<path>/config.json:/opt/config.json zyclonite/nassh-relay`
