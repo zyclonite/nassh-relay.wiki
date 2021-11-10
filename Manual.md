@@ -57,7 +57,7 @@ _items_ - requires fields <id> (google plus userid), <email> or <domain> and a l
 
 if you want to use authentication, you need to fill in client-id and client-secret from your api project (google cloud),
 to get this details follow these steps
-* goto [api console](https://console.developers.google.com/apis/)
+* goto [api console](https://console.cloud.google.com/apis/credentials)
 * create a project
 * create _Credentials_ -> _OAuth client ID_ and add your relay url to _Authorized JavaScript origins_
 * copy/paste _Client ID_ and _Client Secret_ to your config.json
